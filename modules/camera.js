@@ -36,7 +36,8 @@ const camera = {
         if (record) {
             try {
                 dir = imageDir + moment().format('YYYY-MM-DD')
-                const dirExists = await fs.exists(dir)
+                const dirExists = await fs.stat(dir)
+                console.log(dirExists);
                 if (!dirExists) await fs.mkdir(dir)
 
                 name = moment().format('HH-mm-ss')
