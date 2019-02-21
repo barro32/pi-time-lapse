@@ -34,12 +34,16 @@ const camera = {
     },
     takePicture: async () => {
         if (record) {
-            dir = imageDir + moment().format('YYYY-MM-DD')
-            const dirExists = await fs.exists(dir)
-            if (!dirExists) await fs.mkdir(dir)
+            try {
+                dir = imageDir + moment().format('YYYY-MM-DD')
+                const dirExists = await fs.exists(dir)
+                if (!dirExists) await fs.mkdir(dir)
 
-            name = moment().format('HH-mm-ss')
-            exec(`raspistill -n -o ${dir}/${name}.jpg -q ${quality} -w ${width} -h ${height} -rot ${rotation} ${exposure}`)
+                name = moment().format('HH-mm-ss')
+                exec(`raspistill -n -o ${dir}/${name}.jpg -q ${quality} -w ${width} -h ${height} -rot ${rotation} ${exposure}`)
+            } catch (error) {
+                console.log(error)
+            }
         }
     }
 }
