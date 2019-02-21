@@ -1,5 +1,5 @@
 const moment = require('moment')
-const fs = require('fs')
+const fs = require('fs').promises
 const { exec } = require('child_process')
 
 const interval = 7000
