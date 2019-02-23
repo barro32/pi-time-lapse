@@ -8,7 +8,7 @@ const width = 1024
 const height = 768
 const quality = 6
 
-let record = true
+let record = false
 let exposure = '-ex auto'
 const baseDir = 'images/'
 let dir

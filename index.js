@@ -1,8 +1,9 @@
+require('dotenv').config()
 const express = require('express')
 const app = express()
 
 const camera = require('./modules/camera')
-const ip = require('./modules/ip')
+require('./modules/ip')
 
 app.get('/p', camera.toggleRecord)
 app.get('/ex', camera.setExposure)
