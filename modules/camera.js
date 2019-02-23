@@ -8,13 +8,11 @@ const width = 1024
 const height = 768
 const quality = 6
 
-let record = false
+let record = true
 let exposure = '-ex auto'
-const baseDir = '/home/pi/node/images/'
+const baseDir = 'images/'
 let dir
 let image
-
-
 
 const camera = {
     toggleRecord: (req, res) => {
@@ -36,7 +34,7 @@ const camera = {
     },
     takePicture: () => {
         if (record) {
-            this.checkDir()
+            camera.checkDir()
             image = moment().format('HH-mm-ss')
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -rot ${rotation} ${exposure}`)
         }
