@@ -9,7 +9,9 @@ const height = 768
 const quality = 6
 
 let record = false
-let exposure = '-ex auto'
+let shutterSpeed = '2000000'
+let exposureOpts = { day: 'auto', night: `night -ISO 800 -ss ${shutterSpeed}` }
+let exposure = exposureOpts.night
 const baseDir = '/home/pi/node/images/'
 let dir
 let image
@@ -21,10 +23,10 @@ const camera = {
         res.send(record)
     },
     setExposure: (req, res) => {
-        if (exposure === '-ex auto') {
-            exposure = '-ex night -ISO 800 -ss 2000000'
+        if (exposure === exposureOpts.day) {
+            exposure = exposureOpts.night
         } else {
-            exposure = '-ex auto'
+            exposure = exposureOpts.day
         }
         res.send(exposure)
     },
@@ -36,9 +38,10 @@ const camera = {
     takePicture: () => {
         if (record) {
             camera.checkDir()
+            camera.checkExposure(prevImage)
             prevImage = image
             image = moment().format('HH-mm-ss')
-            exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -rot ${rotation} ${exposure}`)
+            exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -rot ${rotation} -ex ${exposure}`)
         }
     },
     checkDir: () => {
@@ -57,8 +60,16 @@ const camera = {
             }
         }
     },
-    checkExposure: () => {
-        exec('convert <image> -colorspace Gray -format "%[fx:image.mean]" info:')
+    checkExposure: (image) => {
+        exec('convert <image> -colorspace Gray -format "%[fx:image.mean]" info:').stdout.on('data', camera.adjustExposure);
+    },
+    adjustExposure: (value) => {
+        console.log(value)
+        if (Number(value <= 0.3)) {
+            shutterSpeed = Number(shutterSpeed) - 200000
+        } else if (Number(value) >= 0.7) {
+            shutterSpeed = Number(shutterSpeed) + 200000
+        }
     }
 }
 
