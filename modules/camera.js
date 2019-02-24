@@ -38,7 +38,7 @@ const camera = {
     takePicture: () => {
         if (record) {
             camera.checkDir()
-            camera.checkExposure(prevImage)
+            if (prevImage) camera.checkExposure(prevImage)
             prevImage = image
             image = moment().format('HH-mm-ss')
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -rot ${rotation} -ex ${exposure}`)
