@@ -15,7 +15,7 @@ let dir
 let image
 let prevImage
 
-let exTimeout
+let exTimeout = 0
 
 const camera = {
     toggleRecord: (req, res) => {
