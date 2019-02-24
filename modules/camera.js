@@ -34,7 +34,7 @@ const camera = {
             if (prevImage && exTimeout <= 0) camera.checkExposure(prevImage)
             exTimeout--
             image = moment().format('HH-mm-ss')
-            console.log(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`)
+            // console.log(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`)
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`).stderr.on('data', console.log)
         }
     },
@@ -58,7 +58,7 @@ const camera = {
         exec(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`).stdout.on('data', camera.adjustExposure);
     },
     adjustExposure: (value) => {
-        console.log(value)
+        // console.log(value)
         const brightness = Number(value)
         if (brightness <= 0.2) {
             if (iso < 800) iso *= 2
