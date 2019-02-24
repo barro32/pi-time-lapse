@@ -8,8 +8,7 @@ const height = 768
 const quality = 6
 
 let record = true
-// let shutterSpeed = 100000
-let shutterSpeed = 1000
+let shutterSpeed = 100000
 let ISO = 800
 const baseDir = '/home/pi/node/images/'
 let dir
