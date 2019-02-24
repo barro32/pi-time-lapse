@@ -11,7 +11,7 @@ const quality = 6
 let record = true
 let shutterSpeed = '2000000'
 let exposureOpts = { day: 'auto', night: `night -ISO 800 -ss ${shutterSpeed}` }
-let exposure = exposureOpts.night
+let exposure = exposureOpts.day
 const baseDir = '/home/pi/node/images/'
 let dir
 let image
