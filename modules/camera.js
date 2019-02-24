@@ -2,7 +2,7 @@ const moment = require('moment')
 const fs = require('fs')
 const { exec } = require('child_process')
 
-const interval = 7000
+const interval = 8000
 const rotation = 0
 const width = 1024
 const height = 768
@@ -68,9 +68,9 @@ const camera = {
     adjustExposure: (value) => {
         console.log(value)
         if (Number(value <= 0.4)) {
-            shutterSpeed = Number(shutterSpeed) * 0.9
-        } else if (Number(value) >= 0.6) {
             shutterSpeed = Number(shutterSpeed) * 1.1
+        } else if (Number(value) >= 0.6) {
+            shutterSpeed = Number(shutterSpeed) * 0.9
         }
     }
 }
