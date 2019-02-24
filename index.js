@@ -2,12 +2,14 @@ require('dotenv').config()
 const express = require('express')
 const app = express()
 
-const camera = require('./modules/camera')
 require('./modules/ip')
+const camera = require('./modules/camera')
+const controlPanel = require('./modules/control-panel')
 
 app.get('/p', camera.toggleRecord)
 app.get('/ex', camera.setExposure)
 app.get('/photo', camera.display)
+app.get('/cp', controlPanel)
 
 app.listen(3000)
 

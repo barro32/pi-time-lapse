@@ -27,8 +27,8 @@ const camera = {
         }
         res.send(exposure)
     },
-    display: async (req, res) => {
-        const data = await fs.readFile(`${dir}/${image}.jpg`)
+    display: (req, res) => {
+        const data = fs.readFileSync(`${dir}/${image}.jpg`)
         const img64 = Buffer.from(data).toString('base64')
         res.send(`<img src="data:image/jpeg;base64,${img64}">`)
     },
@@ -50,6 +50,9 @@ const camera = {
         if (!dir || dir !== newDir) {
             if (!fs.existsSync(newDir)) createNewDir(newDir)
         }
+    },
+    checkExposure: () => {
+        exec('convert <image> -colorspace Gray -format "%[fx:image.mean]" info:')
     }
 }
 
