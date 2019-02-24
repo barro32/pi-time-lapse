@@ -10,7 +10,7 @@ const quality = 6
 
 let record = false
 let exposure = '-ex auto'
-const baseDir = 'images/'
+const baseDir = '/home/pi/node/images/'
 let dir
 let image
 
