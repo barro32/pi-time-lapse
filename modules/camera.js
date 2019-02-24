@@ -48,7 +48,11 @@ const camera = {
         }
 
         if (!dir || dir !== newDir) {
-            if (!fs.existsSync(newDir)) createNewDir(newDir)
+            if (!fs.existsSync(newDir)) {
+                createNewDir(newDir)
+            } else {
+                dir = newDir
+            }
         }
     },
     checkExposure: () => {
