@@ -67,9 +67,9 @@ const camera = {
     adjustExposure: (value) => {
         console.log(value)
         if (Number(value <= 0.4)) {
-            shutterSpeed = Number(shutterSpeed) - 200000
+            shutterSpeed = Number(shutterSpeed) * 0.9
         } else if (Number(value) >= 0.6) {
-            shutterSpeed = Number(shutterSpeed) + 200000
+            shutterSpeed = Number(shutterSpeed) * 1.1
         }
     }
 }
