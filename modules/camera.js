@@ -9,7 +9,7 @@ const quality = 6
 
 let record = true
 // let shutterSpeed = 100000
-let shutterSpeed = 10000
+let shutterSpeed = 1000
 let ISO = 800
 const baseDir = '/home/pi/node/images/'
 let dir
@@ -56,10 +56,11 @@ const camera = {
         exec(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`).stdout.on('data', camera.adjustExposure);
     },
     adjustExposure: (value) => {
+        console.log(value)
         const brightness = Number(value)
-        if (brightness <= 0.1) {
+        if (brightness <= 0.2) {
             if (ISO < 800) ISO *= 2
-        } else if (brightness >= 0.9) {
+        } else if (brightness >= 0.8) {
             if (ISO > 100) ISO /= 2
         }
         if (brightness <= 0.35) {
