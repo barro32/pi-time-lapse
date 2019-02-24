@@ -13,6 +13,7 @@ let exposure = '-ex auto'
 const baseDir = '/home/pi/node/images/'
 let dir
 let image
+let prevImage
 
 const camera = {
     toggleRecord: (req, res) => {
@@ -35,6 +36,7 @@ const camera = {
     takePicture: () => {
         if (record) {
             camera.checkDir()
+            prevImage = image
             image = moment().format('HH-mm-ss')
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -rot ${rotation} ${exposure}`)
         }
