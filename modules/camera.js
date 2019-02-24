@@ -62,6 +62,7 @@ const camera = {
         }
     },
     checkExposure: (image) => {
+        console.log(image)
         exec(`convert ${image} -colorspace Gray -format "%[fx:image.mean]" info:`).stdout.on('data', camera.adjustExposure);
     },
     adjustExposure: (value) => {
