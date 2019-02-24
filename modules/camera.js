@@ -41,6 +41,7 @@ const camera = {
             // if (prevImage) camera.checkExposure(prevImage)
             prevImage = image
             image = moment().format('HH-mm-ss')
+            console.log(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -rot ${rotation} -ex ${exposure}`)
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -rot ${rotation} -ex ${exposure}`).stderr.on('data', console.log)
         }
     },
