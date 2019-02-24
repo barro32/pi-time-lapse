@@ -15,6 +15,8 @@ let dir
 let image
 let prevImage
 
+let timer
+
 const camera = {
     toggleRecord: (req, res) => {
         record = !record
@@ -52,9 +54,11 @@ const camera = {
         }
     },
     checkExposure: (image) => {
+        timer = Date.now()
         exec(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`).stdout.on('data', camera.adjustExposure);
     },
     adjustExposure: (value) => {
+        console.log(Date.now() - timer)
         console.log(value)
         const brightness = Number(value)
         if (brightness <= 0.2) {
