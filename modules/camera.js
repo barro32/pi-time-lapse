@@ -9,13 +9,13 @@ const quality = 6
 
 let record = true
 let shutterSpeed = 100000
-let ISO = 800
+let iso = 100
 const baseDir = '/home/pi/node/images/'
 let dir
 let image
 let prevImage
 
-let timer
+let exTimeout
 
 const camera = {
     toggleRecord: (req, res) => {
@@ -30,11 +30,12 @@ const camera = {
     takePicture: () => {
         if (record) {
             camera.checkDir()
-            if (prevImage) camera.checkExposure(prevImage)
             prevImage = image
+            if (prevImage && exTimeout <= 0) camera.checkExposure(prevImage)
+            exTimeout--
             image = moment().format('HH-mm-ss')
-            console.log(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${ISO} -ss ${shutterSpeed}`)
-            exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${ISO} -ss ${shutterSpeed}`).stderr.on('data', console.log)
+            // console.log(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`)
+            exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`).stderr.on('data', console.log)
         }
     },
     checkDir: () => {
@@ -54,12 +55,10 @@ const camera = {
         }
     },
     checkExposure: (image) => {
-        timer = Date.now()
         exec(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`).stdout.on('data', camera.adjustExposure);
     },
     adjustExposure: (value) => {
-        console.log(Date.now() - timer)
-        console.log(value)
+        // console.log(value)
         const brightness = Number(value)
         if (brightness <= 0.2) {
             if (ISO < 800) ISO *= 2
@@ -74,6 +73,8 @@ const camera = {
             }
         } else if (brightness >= 0.45) {
             shutterSpeed = Math.floor(shutterSpeed * 0.9)
+        } else {
+            exTimeout = 10
         }
 
     }
