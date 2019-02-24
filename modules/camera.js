@@ -8,8 +8,9 @@ const height = 768
 const quality = 6
 
 let record = true
-let shutterSpeed = 100000
-let ISO = 100
+// let shutterSpeed = 100000
+let shutterSpeed = 10000
+let ISO = 800
 const baseDir = '/home/pi/node/images/'
 let dir
 let image
@@ -19,14 +20,6 @@ const camera = {
     toggleRecord: (req, res) => {
         record = !record
         res.send(record)
-    },
-    setExposure: (req, res) => {
-        if (exposure === exposureOpts.day) {
-            exposure = exposureOpts.night
-        } else {
-            exposure = exposureOpts.day
-        }
-        res.send(exposure)
     },
     display: (req, res) => {
         const data = fs.readFileSync(`${dir}/${image}.jpg`)
@@ -71,9 +64,14 @@ const camera = {
         }
         if (brightness <= 0.35) {
             shutterSpeed = Math.floor(shutterSpeed * 1.1)
+            if (shutterSpeed > 1000000 && ISO < 800) {
+                shutterSpeed /= 2
+                ISO *= 2
+            }
         } else if (brightness >= 0.45) {
             shutterSpeed = Math.floor(shutterSpeed * 0.9)
         }
+
     }
 }
 
