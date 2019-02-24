@@ -9,9 +9,9 @@ const height = 768
 const quality = 6
 
 let record = true
-let shutterSpeed = '2000000'
+let shutterSpeed = '1000000'
 let exposureOpts = { day: 'auto', night: `night -ISO 800 -ss ${shutterSpeed}` }
-let exposure = exposureOpts.day
+let exposure = exposureOpts.night
 const baseDir = '/home/pi/node/images/'
 let dir
 let image
@@ -38,7 +38,7 @@ const camera = {
     takePicture: () => {
         if (record) {
             camera.checkDir()
-            // if (prevImage) camera.checkExposure(prevImage)
+            if (prevImage) camera.checkExposure(prevImage)
             prevImage = image
             image = moment().format('HH-mm-ss')
             console.log(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -rot ${rotation} -ex ${exposure}`)
