@@ -8,7 +8,7 @@ const width = 1024
 const height = 768
 const quality = 6
 
-let record = false
+let record = true
 let shutterSpeed = '2000000'
 let exposureOpts = { day: 'auto', night: `night -ISO 800 -ss ${shutterSpeed}` }
 let exposure = exposureOpts.night
@@ -61,13 +61,13 @@ const camera = {
         }
     },
     checkExposure: (image) => {
-        exec('convert <image> -colorspace Gray -format "%[fx:image.mean]" info:').stdout.on('data', camera.adjustExposure);
+        exec(`convert ${image} -colorspace Gray -format "%[fx:image.mean]" info:`).stdout.on('data', camera.adjustExposure);
     },
     adjustExposure: (value) => {
         console.log(value)
-        if (Number(value <= 0.3)) {
+        if (Number(value <= 0.4)) {
             shutterSpeed = Number(shutterSpeed) - 200000
-        } else if (Number(value) >= 0.7) {
+        } else if (Number(value) >= 0.6) {
             shutterSpeed = Number(shutterSpeed) + 200000
         }
     }
