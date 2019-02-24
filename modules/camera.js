@@ -23,7 +23,7 @@ const camera = {
         res.send(record)
     },
     display: (req, res) => {
-        const data = fs.readFileSync(`${dir}/${image}.jpg`)
+        const data = fs.readFileSync(`${dir}/${prevImage}.jpg`)
         const img64 = Buffer.from(data).toString('base64')
         res.send(`<img src="data:image/jpeg;base64,${img64}">`)
     },
@@ -61,18 +61,22 @@ const camera = {
         // console.log(value)
         const brightness = Number(value)
         if (brightness <= 0.2) {
-            if (ISO < 800) ISO *= 2
+            if (iso < 800) iso *= 2
         } else if (brightness >= 0.8) {
-            if (ISO > 100) ISO /= 2
+            if (iso > 100) iso /= 2
         }
-        if (brightness <= 0.35) {
+        if (brightness <= 0.4) {
             shutterSpeed = Math.floor(shutterSpeed * 1.1)
-            if (shutterSpeed > 1000000 && ISO < 800) {
+            if (shutterSpeed > 1000000 && iso < 800) {
                 shutterSpeed /= 2
-                ISO *= 2
+                iso *= 2
             }
-        } else if (brightness >= 0.45) {
+        } else if (brightness >= 0.5) {
             shutterSpeed = Math.floor(shutterSpeed * 0.9)
+            if (shutterSpeed < 50000 && iso > 100) {
+                shutterSpeed *= 2
+                iso /= 2
+            }
         } else {
             exTimeout = 10
         }
