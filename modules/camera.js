@@ -27,14 +27,14 @@ const camera = {
         const img64 = Buffer.from(data).toString('base64')
         res.send(`<img src="data:image/jpeg;base64,${img64}">`)
     },
-    takePicture: async () => {
+    takePicture: () => {
         if (record) {
             camera.checkDir()
             prevImage = image
             image = moment().format('HH-mm-ss')
-            const {stderr, stdout} = await exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`)
-            stderr.on('data', console.log)
-            camera.checkExposure(image)
+            exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`, () => {
+                camera.checkExposure(image)
+            })
         }
     },
     checkDir: () => {
@@ -53,12 +53,12 @@ const camera = {
             }
         }
     },
-    checkExposure: async (image) => {
+    checkExposure: (image) => {
         if (exTimeout-- <= 0) {
             console.log(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`, exTimeout)
-            const {stderr, stdout} = exec(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`)
-            stdout.on('data', camera.adjustExposure)
-            stdout.on('data', console.log)
+            exec(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`, (error, stdout, stderr) => {
+                camera.adjustExposure(stdout)
+            })
         }
     },
     adjustExposure: (value) => {
