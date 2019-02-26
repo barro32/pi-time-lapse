@@ -2,7 +2,7 @@ const moment = require('moment')
 const fs = require('fs')
 const { exec } = require('child_process')
 
-const interval = 6000
+const interval = 7000
 const width = 1024
 const height = 768
 const quality = 6
@@ -31,13 +31,14 @@ const camera = {
         if (record) {
             camera.checkDir()
             prevImage = image
-            image = moment().format('HH-mm-ss')
+            time = moment().format('HH-mm-ss')
             console.log('iso', iso, 'ss', shutterSpeed)
-            exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`, (error, stdout, stderr) => {
+            exec(`raspistill -n -o ${dir}/${time}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`, (error, stdout, stderr) => {
                 console.log('error', error)
                 console.log('stderr', stderr)
-                if(!error) camera.checkExposure(image)
+                if(!error) image = time
             })
+            camera.checkExposure(prevImage)
         }
     },
     checkDir: () => {
@@ -56,10 +57,10 @@ const camera = {
             }
         }
     },
-    checkExposure: (image) => {
+    checkExposure: (img) => {
         console.log('t', exTimeout)
         if (exTimeout-- <= 0) {
-            exec(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`, (error, stdout, stderr) => {
+            exec(`convert ${dir}/${img}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`, (error, stdout, stderr) => {
                 console.log('error', error)
                 console.log('stderr', stderr)
                 if(!error) camera.adjustExposure(stdout)
