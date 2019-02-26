@@ -32,6 +32,7 @@ const camera = {
             camera.checkDir()
             prevImage = image
             image = moment().format('HH-mm-ss')
+            console.log('iso', iso, 'ss', shutterSpeed)
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`, () => {
                 camera.checkExposure(image)
             })
@@ -54,8 +55,8 @@ const camera = {
         }
     },
     checkExposure: (image) => {
+        console.log('t', exTimeout)
         if (exTimeout-- <= 0) {
-            console.log(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`, exTimeout)
             exec(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`, (error, stdout, stderr) => {
                 camera.adjustExposure(stdout)
             })
