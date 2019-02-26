@@ -2,7 +2,7 @@ const moment = require('moment')
 const fs = require('fs')
 const { exec } = require('child_process')
 
-const interval = 7000
+const interval = 10000
 const width = 1024
 const height = 768
 const quality = 6
