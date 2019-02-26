@@ -27,12 +27,13 @@ const camera = {
         const img64 = Buffer.from(data).toString('base64')
         res.send(`<img src="data:image/jpeg;base64,${img64}">`)
     },
-    takePicture: () => {
+    takePicture: async () => {
         if (record) {
             camera.checkDir()
             prevImage = image
             image = moment().format('HH-mm-ss')
-            exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`).stdout.on('data', () => camera.checkExposure(image))
+            await exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`).stderr.on('data', console.log)
+            camera.checkExposure(image)
         }
     },
     checkDir: () => {
