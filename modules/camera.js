@@ -2,7 +2,7 @@ const moment = require('moment')
 const fs = require('fs')
 const { exec } = require('child_process')
 
-const interval = 4000
+const interval = 6000
 const width = 1024
 const height = 768
 const quality = 6
@@ -58,6 +58,8 @@ const camera = {
         console.log('t', exTimeout)
         if (exTimeout-- <= 0) {
             exec(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`, (error, stdout, stderr) => {
+                console.log('error', error)
+                console.log('stderr', stderr)
                 camera.adjustExposure(stdout)
             })
         }
@@ -66,7 +68,7 @@ const camera = {
         console.log('val', value)
         const brightness = Number(value)
         if (brightness <= 0.2) {
-            // if (iso < 800) iso *= 2
+            if (iso < 800) iso *= 2
         } else if (brightness >= 0.8) {
             if (iso > 100) iso /= 2
         }
