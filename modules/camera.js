@@ -54,10 +54,11 @@ const camera = {
         }
     },
     checkExposure: async (image) => {
-        console.log('timeout ', exTimeout)
         if (exTimeout-- <= 0) {
+            console.log('timeout ', exTimeout)
             const {stderr, stdout} = exec(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`)
             stdout.on('data', camera.adjustExposure)
+            stdout.on('data', console.log)
         }
     },
     adjustExposure: (value) => {
