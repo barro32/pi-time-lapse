@@ -8,7 +8,7 @@ const height = 768
 const quality = 6
 
 let record = true
-let shutterSpeed = 100000
+let shutterSpeed = 1000000
 let iso = 100
 const baseDir = '/home/pi/node/images/'
 let dir
@@ -27,13 +27,12 @@ const camera = {
         const img64 = Buffer.from(data).toString('base64')
         res.send(`<img src="data:image/jpeg;base64,${img64}">`)
     },
-    takePicture: async () => {
+    takePicture: () => {
         if (record) {
             camera.checkDir()
             prevImage = image
             image = moment().format('HH-mm-ss')
-            const {stdout, stderr} = await exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`)
-            console.log(stdout, stderr)
+            exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`).stdout.on('data', checkExposure)
         }
     },
     checkDir: () => {
