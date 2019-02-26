@@ -2,7 +2,7 @@ const moment = require('moment')
 const fs = require('fs')
 const { exec } = require('child_process')
 
-const interval = 8000
+const interval = 10000
 const width = 1024
 const height = 768
 const quality = 6
@@ -32,7 +32,8 @@ const camera = {
             camera.checkDir()
             prevImage = image
             image = moment().format('HH-mm-ss')
-            await exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`).stderr.on('data', console.log)
+            const {stderr, stdout} = await exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`)
+            console.error(stderr)
             camera.checkExposure(image)
         }
     },
@@ -52,14 +53,17 @@ const camera = {
             }
         }
     },
-    checkExposure: (image) => {
+    checkExposure: async (image) => {
         console.log('timeout ', exTimeout)
         if (exTimeout-- <= 0) {
-            exec(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`).stdout.on('data', camera.adjustExposure);
+            const {stderr, stdout} = exec(`convert ${dir}/${image}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`)
+            console.error(stderr)
+            console.log('out', stdout)
+            camera.adjustExposure(stdout)
         }
     },
     adjustExposure: (value) => {
-        console.log(value)
+        console.log('val', value)
         const brightness = Number(value)
         if (brightness <= 0.2) {
             if (iso < 800) iso *= 2
