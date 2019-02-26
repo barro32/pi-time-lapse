@@ -32,7 +32,7 @@ const camera = {
             camera.checkDir()
             prevImage = image
             image = moment().format('HH-mm-ss')
-            exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`).stdout.on('data', camera.checkExposure(image))
+            exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`).stdout.on('data', () => camera.checkExposure(image))
         }
     },
     checkDir: () => {
