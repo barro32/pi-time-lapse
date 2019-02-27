@@ -33,11 +33,9 @@ const camera = {
             image = moment().format('HH-mm-ss')
             console.log('iso', iso, 'ss', shutterSpeed)
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed} && echo ${image}`, (error, stdout, stderr) => {
-                console.log('stdout::', stdout)
                 console.log('image error', error)
-                if(!error) {
-                    camera.checkExposure(prevImage)
-                    prevImage = image
+                if(!error && stdout) {
+                    camera.checkExposure(stdout)
                 }
             })
         }
