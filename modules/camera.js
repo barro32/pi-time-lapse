@@ -35,7 +35,7 @@ const camera = {
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed} && echo ${image}`, (error, stdout, stderr) => {
                 console.log('image error', error)
                 if(!error && stdout) {
-                    camera.checkExposure(stdout)
+                    camera.checkExposure(stdout.replace(/\s/g, ""))
                 }
             })
         }
