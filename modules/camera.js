@@ -8,7 +8,7 @@ const height = 768
 const quality = 6
 
 let record = true
-let shutterSpeed = 1000000
+let shutterSpeed = 500000
 let iso = 100
 const baseDir = '/home/pi/node/images/'
 let dir
@@ -35,7 +35,8 @@ const camera = {
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed} && echo ${image}`, (error, stdout, stderr) => {
                 if(!error && stdout) {
                     console.log('Image Error:', error)
-                    camera.checkExposure(stdout.replace(/\s/g, ""))
+                    prevImage = stdout.replace(/\s/g, "")
+                    camera.checkExposure(prevImage)
                 }
             })
         }
