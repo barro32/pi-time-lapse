@@ -36,6 +36,7 @@ const camera = {
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`, (error, stdout, stderr) => {
                 console.log('error', error)
                 if(!error) prevImage = image
+                console.log(prevImage)
             })
         }
     },
