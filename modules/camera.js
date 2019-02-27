@@ -30,13 +30,12 @@ const camera = {
     takePicture: () => {
         if (record) {
             camera.checkDir()
-            prevImage = image
             camera.checkExposure(prevImage)
-            time = moment().format('HH-mm-ss')
+            image = moment().format('HH-mm-ss')
             console.log('iso', iso, 'ss', shutterSpeed)
-            exec(`raspistill -n -o ${dir}/${time}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`, (error, stdout, stderr) => {
+            exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed}`, (error, stdout, stderr) => {
                 console.log('error', error)
-                if(!error) image = time
+                if(!error) prevImage = image
             })
         }
     },
@@ -67,7 +66,7 @@ const camera = {
             })
         }
     },
-    adjustExposure: (value) => {
+    adjustExposure: (value = 1) => {
         console.log('val', value)
         const brightness = Number(value)
         if (brightness <= 0.2) {
