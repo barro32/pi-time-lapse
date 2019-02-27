@@ -33,10 +33,11 @@ const camera = {
             image = moment().format('HH-mm-ss')
             console.log('iso', iso, 'ss', shutterSpeed)
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed} && echo ${image}`, (error, stdout, stderr) => {
-                if(!error && stdout) {
-                    console.log('Image Error:', error)
+                if(!error) {
                     prevImage = stdout.replace(/\s/g, "")
                     camera.checkExposure(prevImage)
+                } else {
+                    console.log('Image Error:', error)
                 }
             })
         }
@@ -62,8 +63,9 @@ const camera = {
         if (exTimeout-- <= 0) {
             exec(`convert ${dir}/${img}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`, (error, stdout, stderr) => {
                 if(!error) {
-                    console.log('Exposure Error:', error)
                     camera.adjustExposure(stdout)
+                } else {
+                    console.log('Exposure Error:', error)
                 }
             })
         }
