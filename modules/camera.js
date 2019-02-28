@@ -2,14 +2,14 @@ const moment = require('moment')
 const fs = require('fs')
 const { exec } = require('child_process')
 
-const interval = 10000
+const interval = 7000
 const width = 1024
 const height = 768
 const quality = 6
 
 let record = true
 let shutterSpeed = 500000
-let iso = 100
+let iso = 800
 const baseDir = '/home/pi/node/images/'
 let dir
 let image
@@ -33,7 +33,7 @@ const camera = {
             image = moment().format('HH-mm-ss')
             console.log('iso', iso, 'ss', shutterSpeed)
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed} && echo ${image}`, (error, stdout, stderr) => {
-                if(!error) {
+                if (!error) {
                     prevImage = stdout.replace(/\s/g, "")
                     camera.checkExposure(prevImage)
                 } else {
@@ -62,7 +62,7 @@ const camera = {
         console.log('t', exTimeout, 'img', img)
         if (exTimeout-- <= 0) {
             exec(`convert ${dir}/${img}.jpg -colorspace Gray -format "%[fx:image.mean]" info:`, (error, stdout, stderr) => {
-                if(!error) {
+                if (!error) {
                     camera.adjustExposure(stdout)
                 } else {
                     console.log('Exposure Error:', error)
@@ -73,27 +73,29 @@ const camera = {
     adjustExposure: (value = 1) => {
         console.log('val', value)
         const brightness = Number(value)
-        if (brightness <= 0.2) {
-            if (iso < 800) iso *= 2
-        } else if (brightness >= 0.8) {
-            if (iso > 100) iso /= 2
-        }
-        if (brightness <= 0.4) {
-            shutterSpeed = Math.floor(shutterSpeed * 1.1)
-            if (shutterSpeed > 1000000 && iso < 800) {
-                shutterSpeed /= 2
-                iso *= 2
-            }
-        } else if (brightness >= 0.5) {
-            shutterSpeed = Math.floor(shutterSpeed * 0.9)
-            if (shutterSpeed < 50000 && iso > 100) {
-                shutterSpeed *= 2
-                iso /= 2
-            }
-        } else {
-            exTimeout = 10
-        }
-
+        // if (brightness <= 0.2) {
+        //     if (iso < 800) iso *= 2
+        // } else if (brightness >= 0.8) {
+        //     if (iso > 100) iso /= 2
+        // }
+        // if (brightness <= 0.4) {
+        //     shutterSpeed = Math.floor(shutterSpeed * 1.1)
+        //     if (shutterSpeed > 1000000 && iso < 800) {
+        //         shutterSpeed /= 2
+        //         iso *= 2
+        //     }
+        // } else if (brightness >= 0.5) {
+        //     shutterSpeed = Math.floor(shutterSpeed * 0.9)
+        //     if (shutterSpeed < 50000 && iso > 100) {
+        //         shutterSpeed *= 2
+        //         iso /= 2
+        //     }
+        // } else {
+        //     exTimeout = 10
+        // }
+        const factor = (brightness - 1.5) * -1
+        console.log('factor', factor)
+        shutterSpeed = Math.floor(shutterSpeed * factor)
     }
 }
 
