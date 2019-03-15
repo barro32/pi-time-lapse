@@ -99,7 +99,7 @@ const camera = {
         setTimeout(camera.takePicture, (shutterSpeed / 1000) + interval)
     }
 }
-camera.takePicture
+camera.takePicture()
 // setInterval(camera.takePicture, interval)
 
 module.exports = camera
