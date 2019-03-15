@@ -70,7 +70,7 @@ const camera = {
             })
         }
     },
-    adjustExposure: (value = 1) => {
+    adjustExposure: (value = 0.9) => {
         console.log('val', value)
         const brightness = Number(value)
         // if (brightness <= 0.2) {
@@ -96,9 +96,10 @@ const camera = {
         const factor = (brightness - 1.5) * -1
         console.log('factor', factor)
         shutterSpeed = Math.floor(shutterSpeed * factor)
+        setTimeout(camera.takePicture, (shutterSpeed / 1000) + interval)
     }
 }
-
-setInterval(camera.takePicture, interval)
+camera.takePicture
+// setInterval(camera.takePicture, interval)
 
 module.exports = camera
