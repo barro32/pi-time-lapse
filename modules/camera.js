@@ -33,7 +33,7 @@ const camera = {
             image = moment().format('HH-mm-ss')
             console.log('iso', iso, 'ss', shutterSpeed)
             exec(`raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed} && echo ${image}`, (error, stdout, stderr) => {
-                console.log(stdout)
+                console.log('done?')
                 if (!error) {
                     prevImage = stdout.replace(/\s/g, "")
                     camera.checkExposure(prevImage)
@@ -42,6 +42,7 @@ const camera = {
                 }
             })
         }
+        setTimeout(camera.takePicture, (shutterSpeed / 1000) + interval)
     },
     checkDir: () => {
         const newDir = baseDir + moment().format('YYYY-MM-DD')
@@ -97,7 +98,6 @@ const camera = {
         const factor = (brightness - 1.5) * -1
         console.log('factor', factor)
         shutterSpeed = Math.floor(shutterSpeed * factor)
-        setTimeout(camera.takePicture, (shutterSpeed / 1000) + interval)
     }
 }
 camera.takePicture()
