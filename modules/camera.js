@@ -41,6 +41,7 @@ function takePicture() {
             }
         })
     }
+    console.log('interval', (shutterSpeed / 1000) + interval)
     setTimeout(takePicture, (shutterSpeed / 1000) + interval)
 }
 function checkDir() {
