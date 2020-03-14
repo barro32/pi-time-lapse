@@ -1,13 +1,13 @@
-require('dotenv').config()
-const express = require('express')
+import dotenv from 'dotenv'
+import express from 'express'
+dotenv.config()
 const app = express()
 
-require('./modules/ip')
-const camera = require('./modules/camera')
-const controlPanel = require('./modules/control-panel')
+import { toggleRecord, display } from './modules/camera'
+import controlPanel from './modules/control-panel'
 
-app.get('/p', camera.toggleRecord)
-app.get('/photo', camera.display)
+app.get('/p', toggleRecord)
+app.get('/photo', display)
 app.get('/cp', controlPanel)
 
 app.listen(3000)
