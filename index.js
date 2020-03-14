@@ -4,11 +4,11 @@ dotenv.config()
 const app = express()
 
 import { toggleRecord, display } from './modules/camera'
-import controlPanel from './modules/control-panel'
+// import controlPanel from './modules/control-panel'
 
 app.get('/p', toggleRecord)
 app.get('/photo', display)
-app.get('/cp', controlPanel)
+// app.get('/cp', controlPanel)
 
 app.listen(3000)
 
