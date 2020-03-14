@@ -2,7 +2,7 @@ import { readFileSync, mkdirSync, existsSync } from 'fs'
 import { exec } from 'child_process'
 import fns from 'date-fns'
 
-const interval = 5000
+const interval = 7000
 const width = 1024
 const height = 768
 const quality = 6
@@ -41,7 +41,6 @@ function takePicture() {
             }
         })
     }
-    console.log('interval', (shutterSpeed / 1000) + interval)
     setTimeout(takePicture, interval)
 }
 function checkDir() {
