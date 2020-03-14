@@ -1,6 +1,6 @@
 import { readFileSync, mkdirSync, existsSync } from 'fs'
 import { exec } from 'child_process'
-import { format } from 'date-fns'
+import fns from 'date-fns'
 
 const interval = 7000
 const width = 1024
@@ -29,7 +29,7 @@ export function display(req, res) {
 function takePicture() {
     if (record) {
         checkDir()
-        image = format(new Date(), 'HH-mm-ss')
+        image = fns.format(new Date(), 'HH-mm-ss')
         console.log('iso', iso, 'ss', shutterSpeed)
         const command = `raspistill -n -o ${dir}/${image}.jpg -q ${quality} -w ${width} -h ${height} -ISO ${iso} -ss ${shutterSpeed} && echo ${image}`
         exec(command, (error, stdout, stderr) => {
@@ -44,7 +44,7 @@ function takePicture() {
     setTimeout(takePicture, (shutterSpeed / 1000) + interval)
 }
 function checkDir() {
-    const newDir = baseDir + format(new Date(), 'yyyy-MM-dd')
+    const newDir = baseDir + fns.format(new Date(), 'yyyy-MM-dd')
 
     const createNewDir = dirName => {
         mkdirSync(dirName)

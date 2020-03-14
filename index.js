@@ -3,7 +3,7 @@ import express from 'express'
 dotenv.config()
 const app = express()
 
-import { toggleRecord, display } from './modules/camera'
+import { toggleRecord, display } from './modules/camera.js'
 // import controlPanel from './modules/control-panel'
 
 app.get('/p', toggleRecord)
