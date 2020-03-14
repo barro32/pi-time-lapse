@@ -8,7 +8,7 @@ const height = 768
 const quality = 6
 
 let record = true
-let shutterSpeed = 500000
+let shutterSpeed = 50000
 let iso = 800
 const baseDir = '/home/pi/node/images/'
 let dir
@@ -74,8 +74,8 @@ function checkExposure(img) {
     }
 }
 function adjustExposure(value = 0.9) {
-    console.log('val', value)
     const brightness = Number(value)
+    console.log('brightness', value)
     const factor = (brightness - 1.5) * -1
     console.log('factor', factor)
     shutterSpeed = Math.floor(shutterSpeed * factor)
