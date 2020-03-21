@@ -1,6 +1,6 @@
-import dotenv from 'dotenv'
+// import dotenv from 'dotenv'
 import express from 'express'
-dotenv.config()
+// dotenv.config()
 const app = express()
 
 import { toggleRecord, display } from './modules/camera.js'
